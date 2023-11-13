@@ -22,7 +22,7 @@ if ( function_exists('pantheon_get_secret') ) {
 
 ### Local Development Compatibility
 
-Since secrets set via Secrets Manager are only available when the site is running on the Pantheon platform, you may choose to create a `pantheon_get_secret()` local alternative.
+Since secrets set via Secrets Manager are only available when the site is running on the Pantheon platform, you may choose to create a `pantheon_get_secret()` local alternative. **An officially paved path for local development will be available before Secrets Management hits General Availability.**
 
 For example, you can add the following to your `wp-config-local.php`:
 
