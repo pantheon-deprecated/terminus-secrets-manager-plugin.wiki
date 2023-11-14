@@ -14,7 +14,7 @@ Add a secret to your site with the `web` scope:
 
 You can now access this secret with any PHP 7.4 or 8.x site with the following:
 
-```
+```php
 if ( function_exists('pantheon_get_secret') ) {
   $secret_key = pantheon_get_secret( 'secret-name' ) );
 }
@@ -28,7 +28,7 @@ Since secrets set via Secrets Manager are only available when the site is runnin
 
 For example, you can add the following to your `wp-config-local.php`:
 
-```
+```php
 if ( ! function_exists( 'pantheon_get_secret' ) ) {
     function pantheon_get_secret($key) {
         $jsonString = file_get_contents('secrets.json');
