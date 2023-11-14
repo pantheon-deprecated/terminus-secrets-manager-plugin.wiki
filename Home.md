@@ -29,16 +29,18 @@ Since secrets set via Secrets Manager are only available when the site is runnin
 For example, you can add the following to your `wp-config-local.php`:
 
 ```
-function pantheon_get_secret($key) {
-    $jsonString = file_get_contents('secrets.json');
-    $secrets = json_decode($jsonString, true);
+if ( ! function_exists( 'pantheon_get_secret' ) ) {
+    function pantheon_get_secret($key) {
+        $jsonString = file_get_contents('secrets.json');
+        $secrets = json_decode($jsonString, true);
 
-    // Check if the key exists in the decoded JSON
-    if (isset($secrets[$key])) {
-        return $secrets[$key];
-    } else {
-        // Key not found
-        return null;
+        // Check if the key exists in the decoded JSON
+        if (isset($secrets[$key])) {
+            return $secrets[$key];
+        } else {
+            // Key not found
+            return null;
+        }
     }
 }
 ```
